@@ -1,0 +1,30 @@
+{
+  "name": "ninocut-for-codex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI/Codex desktop plugin for NinoCut: an interactive project panel beside the conversation plus a production skill for one-shot videos.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "verify": "npm run build && npm run typecheck && npm test",
+    "start": "node plugins/ninocut/dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@openai/mcp-extensions": "^0.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

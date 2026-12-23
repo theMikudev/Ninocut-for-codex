@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NinoCut</title>
+    <style>
+      /* APP_STYLES */
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app" data-state="loading">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <linearGradient id="nc-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2b2c36" />
+                <stop offset="0.55" stop-color="#14151b" />
+                <stop offset="1" stop-color="#0a0a0e" />
+              </linearGradient>
+              <linearGradient id="nc-alu" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f3f4f7" />
+                <stop offset="0.55" stop-color="#c9c9d4" />
+                <stop offset="1" stop-color="#9c9dab" />
+              </linearGradient>
+              <linearGradient id="nc-blade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff8a66" />
+                <stop offset="0.45" stop-color="#ff4533" />
+                <stop offset="1" stop-color="#bf001b" />
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="30" fill="url(#nc-bg)" />
+            <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#ffffff" stroke-opacity="0.08" />
+            <g transform="translate(11 19) scale(0.87)">
+              <g transform="translate(20 0) skewX(-11)">
+                <path d="M0 21L31 63.4V104H0Z" fill="url(#nc-alu)" />
+                <rect x="4" y="44" width="6" height="8" rx="1.5" fill="#19191f" />
+                <rect x="4" y="56" width="6" height="8" rx="1.5" fill="#19191f" />
+                <rect x="4" y="68" width="6" height="8" rx="1.5" fill="#19191f" />
+                <rect x="4" y="80" width="6" height="8" rx="1.5" fill="#19191f" />
+                <rect x="4" y="92" width="6" height="8" rx="1.5" fill="#19191f" />
+              </g>
+              <g transform="rotate(180 61 52)">
+                <g transform="translate(20 0) skewX(-11)">
+                  <path d="M0 21L31 63.4V104H0Z" fill="url(#nc-alu)" />
+                  <rect x="4" y="44" width="6" height="8" rx="1.5" fill="#19191f" />
+                  <rect x="4" y="56" width="6" height="8" rx="1.5" fill="#19191f" />
+                  <rect x="4" y="68" width="6" height="8" rx="1.5" fill="#19191f" />
+                  <rect x="4" y="80" width="6" height="8" rx="1.5" fill="#19191f" />
+                  <rect x="4" y="92" width="6" height="8" rx="1.5" fill="#19191f" />
+                </g>
+              </g>
+              <path d="M13 0H53L77.1 44.8L43.4 56.4Z" fill="url(#nc-blade)" />
+              <path d="M45.2 59.8L78.9 48.2L109 104H69Z" fill="url(#nc-blade)" />
+            </g>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">NinoCut</span>
+            <span class="brand-sub" id="header-project">Loading project…</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill pill-accent" id="badge-demo" hidden title="Synthetic preview data — open the panel from Codex for the live project">Demo preview</span>
+          <span class="pill" id="badge-validation" hidden></span>
+          <span class="pill" id="badge-version" hidden></span>
+          <button class="icon-btn" id="btn-refresh" type="button" title="Refresh project state" aria-label="Refresh project state" disabled>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.4 8a5.4 5.4 0 1 1-1.6-3.82" />
+              <path d="M13.5 2.6v2.9h-2.9" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="placeholder is-loading" id="placeholder" aria-live="polite">
+          <div class="placeholder-art" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5.5" y="5.5" width="21" height="21" rx="5" />
+              <path d="M10.5 22V10l11 12V10" />
+            </svg>
+          </div>
+          <h1 id="placeholder-title">Loading project…</h1>
+          <p id="placeholder-text">Reading the active NinoCut project.</p>
+          <div class="placeholder-hint" id="placeholder-hint" hidden></div>
+          <pre class="placeholder-detail" id="placeholder-detail" hidden></pre>
+          <button class="btn" id="btn-retry" type="button" hidden>Try again</button>
+        </section>
+
+        <div class="content" id="content" hidden>
+          <section class="stage-wrap" aria-label="Preview">
+            <div class="stage" id="stage">
+              <div class="canvas-box" id="canvas-box">
+                <img class="preview-img" id="preview-img" alt="Project preview frame" draggable="false" hidden />
+                <div class="canvas-empty" id="canvas-empty">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span>Rendering preview…</span>
+                </div>
+                <div class="canvas-badge" id="canvas-badge" hidden>
+                  <span class="dot"></span>
+                  <span id="canvas-badge-text"></span>
+                </div>
+                <svg class="overlay" id="overlay" aria-hidden="true"></svg>
+              </div>
+            </div>
+            <div class="transport">
+              <button class="icon-btn" id="btn-prev" type="button" title="Previous frame (Left arrow)" aria-label="Previous frame">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3.2h1.5v9.6H3zM12.6 3.2v9.6L5.4 8z" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-play" type="button" title="Play (Space)" aria-label="Play" data-playing="false">
+                <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.6 2.8v10.4L13.2 8z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.8h3v10.4H4zM9 2.8h3v10.4H9z" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-next" type="button" title="Next frame (Right arrow)" aria-label="Next frame">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M11.5 3.2H13v9.6h-1.5zM3.4 3.2v9.6L10.6 8z" />
+                </svg>
+              </button>
+              <input class="frame-slider" id="frame-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Frame" disabled />
+              <div class="readout">
+                <span class="frame-count" id="frame-label">0 / 0</span>
+                <span class="time" id="time-label">00:00.00</span>
+              </div>
+            </div>
+            <div class="render-meta">
+              <span class="render-info" id="render-info"></span>
+              <span class="hint" id="stage-hint"></span>
+            </div>
+          </section>
+
+          <section class="lower" aria-label="Project elements and timeline">
+            <div class="tabs" role="tablist" aria-label="Project views">
+              <button class="tab" id="tab-timeline" type="button" role="tab" aria-selected="true" aria-controls="panel-timeline" data-tab="timeline">
+                Timeline <span class="count" id="count-timeline">0</span>
+              </button>
+              <button class="tab" id="tab-elements" type="button" role="tab" aria-selected="false" aria-controls="panel-elements" data-tab="elements" tabindex="-1">
+                Elements <span class="count" id="count-elements">0</span>
+              </button>
+              <span class="lower-spacer"></span>
+              <span class="lower-meta" id="lower-meta"></span>
+            </div>
+            <div class="tab-panels">
+              <div class="tab-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+                <div class="tl" id="tl">
+                  <div class="tl-labels" id="tl-labels"></div>
+                  <div class="tl-area" id="tl-area">
+                    <div class="tl-ruler" id="tl-ruler" title="Click or drag to seek"></div>
+                    <div class="tl-rows" id="tl-rows"></div>
+                    <div class="tl-playhead" id="tl-playhead"></div>
+                  </div>
+                </div>
+                <div class="panel-empty" id="timeline-empty" hidden>
+                  <strong>No timeline yet</strong>
+                  <span id="timeline-empty-text">This project uses scene animation only. The Elements tab lists everything on screen at the current frame.</span>
+                </div>
+              </div>
+              <div class="tab-panel" id="panel-elements" role="tabpanel" aria-labelledby="tab-elements" hidden>
+                <div class="elements-list" id="elements-list"></div>
+                <div class="panel-empty" id="elements-empty" hidden>
+                  <strong>No elements at this frame</strong>
+                  <span>Scrub to another frame or ask the agent to add layers to the project.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="composer" id="composer">
+        <div class="chips" id="chips" hidden></div>
+        <div class="composer-box">
+          <textarea id="instruction" rows="2" placeholder="Describe a change… e.g. “this element needs motion blur”" aria-label="Instruction for the selected elements"></textarea>
+          <div class="composer-actions">
+            <span class="composer-hint" id="composer-hint">Select an element or scrub to a frame, then hit Check to attach it to the chat.</span>
+            <button class="btn-check" id="btn-check" type="button" disabled title="Attach selection and instruction to the chat draft (Ctrl+Enter)">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8.6 6.4 12 13 4.8" />
+              </svg>
+              <span id="check-label">Check</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <span class="toast-dot" aria-hidden="true"></span>
+        <span id="toast-text"></span>
+      </div>
+    </div>
+    <!-- APP_SCRIPT -->
+  </body>
+</html>

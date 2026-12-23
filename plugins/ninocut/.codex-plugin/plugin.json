@@ -1,0 +1,51 @@
+{
+  "name": "ninocut",
+  "version": "0.1.0",
+  "description": "Create, inspect and direct NinoCut video projects from Codex with an interactive project panel and a one-shot video production skill.",
+  "author": {
+    "name": "theMikudev",
+    "url": "https://github.com/theMikudev"
+  },
+  "homepage": "https://github.com/theMikudev/Ninocut-for-codex",
+  "repository": "https://github.com/theMikudev/Ninocut-for-codex",
+  "license": "MIT",
+  "keywords": [
+    "ninocut",
+    "video",
+    "motion-graphics",
+    "video-editing",
+    "timeline",
+    "one-shot",
+    "tts"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "NinoCut",
+    "shortDescription": "Direct NinoCut video projects beside the chat",
+    "longDescription": "NinoCut brings video production into Codex. A side panel shows the active NinoCut project with a live preview, frame scrubbing, timeline, and an element picker: select a layer or clip, describe the change, and attach the selection, frame, and instruction to the chat draft. The bundled skill interviews you first, then plans and builds one-shot videos with motion graphics, voice-over, sound design, and effects in NinoCut.",
+    "developerName": "theMikudev",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive project panel",
+      "Read and inspect NinoCut projects",
+      "Create and edit NinoCut projects",
+      "Render preview frames",
+      "Set up and update NinoCut"
+    ],
+    "websiteURL": "https://github.com/theMikudev/NinoCut",
+    "supportURL": "https://github.com/theMikudev/Ninocut-for-codex/issues",
+    "privacyPolicyURL": "https://github.com/theMikudev/Ninocut-for-codex/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/theMikudev/Ninocut-for-codex/blob/main/LICENSE",
+    "defaultPrompt": [
+      "@NinoCut open the project panel and show me the current NinoCut project.",
+      "Use NinoCut to plan a one-shot video from my idea."
+    ],
+    "brandColor": "#FF4533",
+    "brandColorDark": "#FF8261",
+    "composerIcon": "./assets/icon.svg",
+    "composerIconDark": "./assets/icon-dark.svg",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg"
+  }
+}

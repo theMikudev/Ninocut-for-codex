@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+/plugins/ninocut/node_modules/
+/plugins/ninocut/.tmp/
+/tmp/
+coverage/
