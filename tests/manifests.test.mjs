@@ -146,7 +146,8 @@ test("bundled dist artifacts are complete and self-contained", () => {
 
 test("the bundled skill and its references are complete", () => {
   const skillFile = path.join(pluginDir, "skills", "ninocut", "SKILL.md");
-  const skill = fs.readFileSync(skillFile, "utf8");
+  // Normalise CRLF so the test behaves the same on Windows checkouts.
+  const skill = fs.readFileSync(skillFile, "utf8").replace(/\r\n/g, "\n");
   assert.ok(skill.startsWith("---\n"));
   const frontmatter = skill.slice(4, skill.indexOf("\n---", 4));
   const fields = Object.fromEntries(frontmatter.split("\n").map((line) => [line.slice(0, line.indexOf(":")).trim(), line.slice(line.indexOf(":") + 1).trim()]));
